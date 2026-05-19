@@ -1,0 +1,371 @@
+/* =========================
+   1. GOOGLE FONTS
+========================= */
+@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap");
+
+/* =========================
+   2. TAILWIND IMPORTS
+========================= */
+@import "tailwindcss" source(none);
+@import "tw-animate-css";
+
+/* =========================
+   3. SOURCES TAILWIND
+========================= */
+@source "../src";
+
+/* =========================
+   4. VARIANTS
+========================= */
+@custom-variant dark (&:is(.dark *));
+
+/* =========================
+   5. THEME TOKENS
+========================= */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-gold: var(--gold);
+  --color-gold-light: var(--gold-light);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Jost", "Inter", system-ui, sans-serif;
+}
+
+/* =========================
+   6. ROOT VARIABLES
+   Palette : Vert forêt #0d4a1f + Jaune safari #f0c030
+   inspirée de l'affiche Parc Friguia / A.E.S.C.A.T
+========================= */
+:root {
+  --radius: 0.875rem;
+
+  /* ── Couleurs principales ── */
+  --gold: oklch(0.82 0.18 96); /* Jaune vif de l'affiche  */
+  --gold-light: oklch(0.91 0.12 98); /* Jaune clair / hover     */
+  --cream: oklch(0.98 0.014 100); /* Fond ivoire chaud       */
+  --ink: oklch(0.18 0.06 148); /* Vert très sombre / texte */
+
+  /* ── Palette étendue ── */
+  --forest: oklch(0.28 0.12 148); /* Vert forêt foncé        */
+  --meadow: oklch(0.44 0.14 148); /* Vert moyen               */
+  --savanna: oklch(0.82 0.18 96); /* Jaune savane (= gold)    */
+  --sand: oklch(0.94 0.05 98); /* Sable clair              */
+
+  /* ── Système shadcn/ui ── */
+  --background: var(--cream);
+  --foreground: var(--ink);
+  --card: oklch(1 0 0);
+  --card-foreground: var(--ink);
+  --popover: oklch(1 0 0);
+  --popover-foreground: var(--ink);
+  --primary: var(--forest);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.94 0.04 145);
+  --secondary-foreground: var(--ink);
+  --muted: oklch(0.93 0.025 145);
+  --muted-foreground: oklch(0.44 0.05 148);
+  --accent: oklch(0.91 0.08 96);
+  --accent-foreground: var(--ink);
+  --destructive: oklch(0.65 0.18 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.86 0.04 145);
+  --input: oklch(0.91 0.03 145);
+  --ring: var(--forest);
+
+  /* ── Gradient principal : jaune → vert forêt ── */
+  --gradient-gold: linear-gradient(135deg, var(--gold) 0%, var(--meadow) 52%, var(--forest) 100%);
+
+  /* ── Ombres ── */
+  --shadow-soft: 0 10px 40px rgba(13, 74, 31, 0.18);
+  --shadow-card: 0 8px 30px rgba(13, 74, 31, 0.08);
+}
+
+/* =========================
+   7. DARK MODE
+========================= */
+.dark {
+  --background: oklch(0.15 0.03 148);
+  --foreground: oklch(0.97 0.005 100);
+  --card: oklch(0.2 0.03 148);
+  --card-foreground: oklch(0.97 0.005 100);
+  --popover: oklch(0.2 0.03 148);
+  --popover-foreground: oklch(0.97 0.005 100);
+  --primary-foreground: oklch(0.15 0.03 148);
+  --secondary-foreground: oklch(0.97 0.005 100);
+  --accent-foreground: oklch(0.97 0.005 100);
+  --border: oklch(1 0 0 / 12%);
+  --muted: oklch(0.24 0.03 148);
+  --muted-foreground: oklch(0.7 0.03 148);
+  --input: oklch(1 0 0 / 12%);
+}
+
+/* =========================
+   8. BASE
+========================= */
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html,
+  body {
+    background: var(--color-background);
+    color: var(--color-foreground);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+  }
+
+  input,
+  textarea,
+  button {
+    font-family: inherit;
+  }
+}
+
+/* =========================
+   9. UTILITIES
+========================= */
+@layer utilities {
+  .text-gold {
+    color: var(--gold);
+  }
+
+  .bg-gold {
+    background: var(--gold);
+  }
+
+  .bg-cream {
+    background: var(--cream);
+  }
+
+  .bg-ink {
+    background: var(--ink);
+  }
+
+  /* Vert forêt utilitaires */
+  .text-forest {
+    color: var(--forest);
+  }
+
+  .bg-forest {
+    background: var(--forest);
+  }
+
+  .bg-meadow {
+    background: var(--meadow);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  /* ── Boutons pill ── */
+
+  .pill {
+    border-radius: 9999px;
+    padding: 0.85rem 1.8rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-size: 0.72rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .pill:hover {
+    transform: translateY(-1px) scale(1.01);
+  }
+
+  .pill-primary {
+    background: var(--gradient-gold);
+    color: white;
+  }
+
+  .pill-outline {
+    background: rgba(255, 255, 255, 0.52);
+    border: 1px solid var(--border);
+    color: var(--foreground);
+  }
+
+  .pill-outline:hover {
+    border-color: var(--forest);
+    color: var(--forest);
+    background: rgba(180, 230, 180, 0.18);
+  }
+
+  /* ── Typographie utilitaire ── */
+  .label-caps {
+    text-transform: uppercase;
+    letter-spacing: 0.22em;
+    font-size: 0.7rem;
+  }
+
+  .section-title {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+
+  /* ── Shadows ── */
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  /* ── Glass card ── */
+  .card-glass {
+    background: #fff;
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(100, 180, 100, 0.3);
+  }
+
+  /* ── Billet / ticket effect ── */
+  .ticket-card {
+    background: #fff;
+    border: 1px solid rgba(100, 180, 100, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Bandeau supérieur jaune → vert */
+  .ticket-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--gradient-gold);
+  }
+
+  /* Effet naturel / safari sur le QR code */
+  .holographic {
+    background: linear-gradient(
+      135deg,
+      rgba(180, 230, 120, 0.15) 0%,
+      transparent 40%,
+      rgba(240, 200, 50, 0.12) 60%,
+      rgba(13, 74, 31, 0.1) 100%
+    );
+  }
+
+  /* ── Divider ── */
+  .divider-gold {
+    width: 4.5rem;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), var(--forest), transparent);
+    display: inline-block;
+  }
+
+  /* ── Animation flottante ── */
+  .float-anim {
+    animation: float 4s ease-in-out infinite;
+  }
+
+  /* ── Badge statut ── */
+  .badge-valid {
+    background: oklch(0.95 0.05 148);
+    color: oklch(0.3 0.12 148);
+    border: 1px solid oklch(0.78 0.1 148);
+  }
+
+  .badge-cancelled {
+    background: oklch(0.95 0.04 27);
+    color: oklch(0.45 0.15 27);
+    border: 1px solid oklch(0.85 0.08 27);
+  }
+}
+
+/* =========================
+   10. ANIMATIONS
+========================= */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+/* Pulse vert forêt pour le QR code */
+@keyframes pulse-ring {
+  0% {
+    box-shadow: 0 0 0 0 rgba(13, 74, 31, 0.35);
+  }
+  70% {
+    box-shadow: 0 0 0 12px rgba(13, 74, 31, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(13, 74, 31, 0);
+  }
+}
+
+.qr-pulse {
+  animation: pulse-ring 2.5s ease-out infinite;
+}
+
+/* =========================
+   11. SCROLLBAR
+========================= */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--meadow);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--forest);
+}
