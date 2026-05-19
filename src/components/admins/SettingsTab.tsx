@@ -143,14 +143,14 @@ export function SettingsTab() {
       <h2 className="font-serif italic text-2xl">Paramètres de l'événement</h2>
 
       <div className="grid sm:grid-cols-2 gap-3">
-        <Field
+        {/* <Field
           label="Organisateur"
           hint="Nom affiché sur les tickets"
           value={form.organizer_name}
           onChange={(v) => set("organizer_name", v)}
-        />
+        /> */}
 
-        <Field label="Titre de l'événement" value={form.title} onChange={(v) => set("title", v)} />
+        {/* <Field label="Titre de l'événement" value={form.title} onChange={(v) => set("title", v)} /> */}
 
         <Field
           label="Date & heure"
