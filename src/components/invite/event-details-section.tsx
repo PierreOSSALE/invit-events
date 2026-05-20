@@ -56,7 +56,7 @@ export function EventDetailsSection({ date, venue, address }: Props) {
   const time = useMemo(() => formatTime(date), [date]);
 
   return (
-    <section className="mx-auto max-w-5xl py-16 bg-amber-300">
+    <section className="mx-auto max-w-5xl py-16">
       <div className="grid grid-cols-1 gap-5 md:grid-cols-3">
         <SlideReveal direction="down" distance={40} duration={1.2} delay={0.1}>
           <DetailCard icon={<Calendar className="h-5 w-5" />} label="Date" value={title} />

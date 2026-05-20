@@ -52,7 +52,7 @@ export function ProgramSection() {
         </div>
       </SlideReveal>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 bg-amber-200">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
         {experiences.map((exp, i) => (
           <SlideReveal
             key={exp.title}
