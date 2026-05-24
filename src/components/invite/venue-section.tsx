@@ -11,8 +11,9 @@ interface Props {
 
 export function VenueSection({ venue, address, mapUrl }: Props) {
   const directionsUrl =
-    mapUrl ?? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(address)}`;
-  const embedMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(address)}&t=k&z=17&output=embed`;
+    mapUrl ??
+    `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(venue + " " + address)}`;
+  const embedMapUrl = `https://maps.google.com/maps?q=${encodeURIComponent(venue + " " + address)}&t=k&z=17&output=embed`;
 
   return (
     <section className="mx-auto max-w-5xl px-6 pt-16">

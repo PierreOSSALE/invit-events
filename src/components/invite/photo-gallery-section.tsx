@@ -39,7 +39,7 @@ export function PhotoGallerySection({ participantName, photos }: Props) {
   return (
     <section className="mx-auto max-w-5xl px-6 py-20">
       <SlideReveal direction="down" distance={40} duration={1.2} delay={0.1}>
-        <div className="mb-12 text-center">
+        <div className="mb-12 text-center ">
           <p className="mb-3 text-xs font-bold tracking-[0.4em] uppercase text-[#C89B3C]">
             Souvenirs de l'événement
           </p>
@@ -60,7 +60,7 @@ export function PhotoGallerySection({ participantName, photos }: Props) {
           </p>
         </div>
       ) : (
-        <div className="grid grid-cols-2 gap-4 md:grid-cols-3">
+        <div className="grid grid-cols-2 gap-4 md:grid-cols-3 mx-auto">
           {photos.map((photo, index) => (
             <SlideReveal
               key={photo.id}
@@ -72,7 +72,7 @@ export function PhotoGallerySection({ participantName, photos }: Props) {
               <button
                 type="button"
                 onClick={() => downloadPhoto(photo.url, `photo-${photo.id}.jpg`)}
-                className="group block w-full overflow-hidden rounded-3xl border border-[#1F4D3A]/10 bg-white shadow-sm text-left cursor-pointer"
+                className="group mx-auto block w-full overflow-hidden rounded-xl border border-[#1F4D3A]/10 bg-white shadow-sm text-left cursor-pointer"
               >
                 <div className="aspect-square overflow-hidden">
                   <img
